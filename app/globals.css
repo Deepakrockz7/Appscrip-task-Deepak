@@ -5,7 +5,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #ffffff;
     --foreground: #ededed;
   }
 }
@@ -35,8 +35,90 @@ a {
   text-decoration: none;
 }
 
+.main-container {
+  padding: 40px 60px;
+  background-color: #fff;
+}
+
+.mainContent {
+  display: flex;
+}
+
+.topRow {
+  display: flex;
+  width: 100%;
+}
+
+.rightPanel {
+  flex: 1;
+  padding: 1rem;
+}
+
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
   }
 }
+/* Your main layout wrappers from page.js */
+.mainContent {
+  display: flex;
+  gap: 24px;
+}
+
+.topRow {
+  display: flex;
+  gap: 24px;
+}
+
+/* Sidebar + right panel */
+.rightPanel {
+  flex: 1;
+  min-width: 0; /* prevents overflow on grid */
+}
+
+/* Tablet: stack sidebar above products */
+@media (max-width: 1024px) {
+  .mainContent { display: block; }
+  .topRow { flex-direction: column; gap: 16px; }
+}
+
+/* Mobile tweaks */
+@media (max-width: 560px) {
+  body { overflow-x: hidden; }
+}
+/* Prevent any horizontal scroll on small devices */
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure everything fits within viewport width */
+* {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;     /* kill side-scroll */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Prevent flex children from forcing overflow */
+img, video, canvas, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Common flex children fix to avoid overflow */
+.minw0 { min-width: 0; }  /* use this class where needed on flex/grid children */

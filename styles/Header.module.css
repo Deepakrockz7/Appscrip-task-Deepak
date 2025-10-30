@@ -1,0 +1,259 @@
+/* =======================
+   Header.module.css (clean + responsive)
+   ======================= */
+
+.header {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  font-family: sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+/* ---------- Top Row (logo + icons) ---------- */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;            /* allows proper shrinking inside flex */
+}
+
+.logoIcon {
+  width: 32px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.logoText {
+  font-size: 20px;
+  font-weight: 800;
+  color: #171717;
+  letter-spacing: 1px;
+  /* ❌ was margin-left: 500px (caused layout break)
+     ✅ centered via responsive rules below */
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #171717;
+  flex: 0 0 auto;          /* don’t stretch */
+}
+
+.icons svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lang {
+  font-weight: 700;
+  font-size: 14px;
+  color: #171717;
+}
+
+/* ---------- Bottom Row (nav) ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 12px 0;
+  border-top: 1px solid #f3f3f3;
+  width: 100%;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #171717;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+/* =======================
+   Tablet (≤ 1024px)
+   ======================= */
+@media (max-width: 1024px) {
+  .container {
+    padding: 12px 18px;
+  }
+
+  .topRow {
+    flex-wrap: wrap;            /* allow wrapping */
+    justify-content: center;    /* center logo & icons */
+    gap: 10px 16px;
+  }
+
+  .logoArea {
+    order: 1;
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .icons {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .nav {
+    order: 3;
+    gap: 24px;
+  }
+}
+
+/* =======================
+   Mobile L/M/S (≤ 560px)
+   ======================= */
+@media (max-width: 560px) {
+  .container {
+    padding: 10px 12px;       /* safe gutters */
+  }
+
+  .topRow {
+    flex-direction: column;   /* stack vertically */
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logoArea {
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .logoIcon {
+    width: 34px;
+  }
+
+  .logoText {
+    font-size: 18px;
+    letter-spacing: 1.2px;
+  }
+
+  .icons {
+    width: 100%;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .icons svg {
+    width: 20px;              /* bigger tap area */
+    height: 20px;
+  }
+
+  /* if nav doesn’t fit, let it scroll horizontally (no page overflow) */
+  .nav {
+    gap: 18px;
+    font-size: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+}
+
+/* =======================
+   Extra compact (≤ 360px)
+   ======================= */
+@media (max-width: 360px) {
+  .nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .logoText {
+    font-size: 17px;
+  }
+}
+/* ---------------------------
+   MOBILE NAV FIX (<=560px)
+   --------------------------- */
+@media (max-width: 560px) {
+  /* Keep container safe width */
+  .container {
+    max-width: 100%;
+    padding: 10px 12px;
+  }
+
+  /* Stack top row nicely */
+  .topRow {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logoArea {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .icons {
+    width: 100%;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* ---- NAV: one line, scrollable, no clipping ---- */
+  .nav {
+    display: block;                 /* important so the scroll works cleanly */
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;            /* keep all links on one line */
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid #f3f3f3;
+    padding: 8px 10px;              /* side padding so first/last link aren't cut */
+    scrollbar-width: none;          /* hide scrollbar (Firefox) */
+  }
+  .nav::-webkit-scrollbar { display: none; }  /* hide scrollbar (WebKit) */
+
+  /* Links: inline-block + padding = tap-friendly and won't wrap */
+  .nav a {
+    display: inline-block;
+    font-size: 14px;
+    padding: 6px 10px;              /* increase tappable area */
+    line-height: 1;
+  }
+}
+
+/* ---------------------------
+   EXTRA COMPACT (<=360px)
+   --------------------------- */
+@media (max-width: 360px) {
+  .nav {
+    padding: 8px 8px;               /* a touch tighter on tiny screens */
+  }
+
+  .nav a {
+    font-size: 13px;                /* reduce a bit for fit */
+    padding: 6px 8px;
+  }
+
+  .logoText {
+    font-size: 17px;                /* keeps logo text balanced */
+  }
+}

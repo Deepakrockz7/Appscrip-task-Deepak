@@ -139,3 +139,29 @@ a.secondary {
     --button-secondary-border: #1a1a1a;
   }
 }
+/* styles/page.module.css */
+
+.mainContent {
+  display: flex;
+  background: #fff;
+  min-height: 100vh;
+}
+
+.topRow {
+  display: flex;
+  width: 100%;
+}
+
+.rightPanel {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
